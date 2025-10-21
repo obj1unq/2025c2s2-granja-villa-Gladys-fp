@@ -7,8 +7,10 @@ class Maiz {
 	var property estado = baby
 	const property valor = 150
 	var property position = game.at(1, 1)
-	var property image =  estado.image()
-	
+
+	method image(){
+		return estado.image()
+	}
 
 	method verificarSiPuedeSerRegado(){
 		if(not estado.puedeSerRegado()){
@@ -24,7 +26,6 @@ class Maiz {
 	method actualizarEstado(){
 		self.verificarSiPuedeSerRegado()
 		estado = adulto
-		image = estado.image()
 	}
 
 	method serRegado(){
@@ -68,9 +69,10 @@ class Trigo {
 	var property estado = trigoEtapa0
 	const property valor = estado.valor()
 	var property position = game.at(1, 1)
-	var property image =  estado.image()
-	
 
+	method image(){
+		return estado.image()
+	}
 	method verificarSiPuedeSerCosechado(){
 		if(not estado.puedeSerCocechado()){
 			self.error("El Trigo aun no esta maduro")
@@ -78,8 +80,7 @@ class Trigo {
 	}
 
 	method actualizarEstado(){	
-		estado = estado.siguienteEtapa()
-		image = estado.image()
+		estado = estado.siguienteEtapa()	
 	}
 
 	method serRegado(){
@@ -150,9 +151,10 @@ class Tomaco {
 	var property estado = tomateBebe
 	const property valor = 80
 	var property position = game.at(1, 1)
-	var property image =  estado.image()
-	
 
+	method image(){
+		return estado.image()
+	}
 	method verificarSiPuedeSerRegado(){
 		if(not estado.puedeSerRegado()){
 			self.error("Ya estoy madura")
@@ -179,7 +181,6 @@ class Tomaco {
 	method actualizarEstado(){
 		self.verificarSiPuedeSerRegado()
 		estado = tomateAdulto
-		image = estado.image()
 	}
 
 	method serRegado(){

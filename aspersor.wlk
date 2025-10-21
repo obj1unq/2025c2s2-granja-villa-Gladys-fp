@@ -24,14 +24,7 @@ class Aspersor {
 	}
 
 	method regarCultivos() {							// riega los cultivos que se encuentran en las direcciones dadas
-		self.regarCultivosAl(self.parcelaAlNorte())
-		self.regarCultivosAl(self.parcelaAlSur())
-		self.regarCultivosAl(self.parcelaAlEste())
-		self.regarCultivosAl(self.parcelaAlOeste())
-	    self.regarCultivosAl(self.parcelaAlNoreste())
-		self.regarCultivosAl(self.parcelaAlNoroeste())
-		self.regarCultivosAl(self.parcelaAlSureste())
-		self.regarCultivosAl(self.parcelaAlSuroeste())
+		self.cultivosAlRededor().forEach { parcela => self.regarCultivosAl(parcela)}
 
 	}
 
@@ -41,31 +34,21 @@ class Aspersor {
 
 
 
-//------------------DIRECCIONES  HACIA LA CUAL PUEDE REGAR-------------------------
-	method parcelaAlNorte(){
-		return game.at(self.position().x(), self.position().y() + 1)
-	}
-	method parcelaAlSur(){
-		return game.at(self.position().x(), self.position().y() - 1)
-	}
-	method parcelaAlEste() {
-		return game.at(self.position().x() + 1, self.position().y())
-	}
-	method parcelaAlOeste(){
-		return  game.at(self.position().x() - 1, self.position().y())
-	}
 
-// -------------------DIRECCIONES DIAGONALES HACIA LA CUAL PUEDE REGAR-----------------------------
-	method parcelaAlNoreste(){
-		return game.at(self.position().x() + 1, self.position().y() + 1)
-	}
-	method parcelaAlNoroeste(){
-		return game.at(self.position().x() - 1, self.position().y() + 1)
-	}
-	method parcelaAlSureste(){
-		return game.at(self.position().x() + 1, self.position().y() - 1)
-	}
-	method parcelaAlSuroeste(){
-		return game.at(self.position().x() - 1, self.position().y() - 1)
+
+
+
+method cultivosAlRededor() {
+    return [
+		game.at(self.position().x(), self.position().y() + 1),
+		game.at(self.position().x(), self.position().y() - 1),
+		game.at(self.position().x() + 1, self.position().y()),
+		game.at(self.position().x() - 1, self.position().y()),
+
+		game.at(self.position().x() + 1, self.position().y() + 1),
+		game.at(self.position().x() - 1, self.position().y() + 1),
+		game.at(self.position().x() + 1, self.position().y() - 1),
+		game.at(self.position().x() - 1, self.position().y() - 1)
+    	]
 	}
 }

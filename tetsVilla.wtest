@@ -53,7 +53,6 @@ describe "Sembrar, regar y cosechar Tomate" {
     personaje.cosechar()
     assert.equals(1, personaje.cultivosCosechados().size())
     assert.equals("a Tomaco", personaje.cultivosCosechados().first().kindName())
-
   }
 
 }

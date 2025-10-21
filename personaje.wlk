@@ -11,38 +11,28 @@ object personaje {
 	const property image = "fplayer.png"
 	const property monedas = monedaDeOro
 	const cultivos = granja
-	//const puestosDeVentas = mercado
 
-
-//----------SIEMBRAS y ASPERSOR-------------
+//----------SIEMBRAS-------------
 	method sembrarTrigo(){
 		self.esParcelaDisponible()
-		const trigo = new Trigo()
-		trigo.position(self.position())
-		game.addVisual(trigo)
-		cultivos.agregarCultivo(trigo)
+		self.sembrar(new Trigo())
 	}
 	method sembrarTomate(){
 		self.esParcelaDisponible()
-		const tomate = new Tomaco()
-		tomate.position(self.position())
-		game.addVisual(tomate)
-		cultivos.agregarCultivo(tomate)
+		self.sembrar(new Tomaco())
 	}
 	method sembrarMaiz(){
 		self.esParcelaDisponible()
-		const maiz = new Maiz()
-		maiz.position(self.position())
-		game.addVisual(maiz)
-		cultivos.agregarCultivo(maiz)
+		self.sembrar(new Maiz())
 	}
-	method colocarAspersor(){
-		self.esParcelaDisponible()
-		const aspersor = new Aspersor()
-		game.addVisual(aspersor)
-		aspersor.position(self.position())
-		aspersor.iniciarRiego()			
+
+	method sembrar(cultivo){
+		cultivo.position(self.position())
+		game.addVisual(cultivo)
+		cultivos.agregarCultivo(cultivo)
 	}
+
+
 
 //----------------------VALIDACIONES--------------------
 	method esParcelaDisponible(){
@@ -105,12 +95,17 @@ object personaje {
 		monedas.acumularMonedas(self.valorTotalDeCosechas())
 		cultivos.venderTodasLasCosechas()
 	}
+	method colocarAspersor(){
+		self.esParcelaDisponible()
+		const aspersor = new Aspersor()
+		game.addVisual(aspersor)
+		aspersor.position(self.position())
+		aspersor.iniciarRiego()			
+	}	
 
 	method informacionDeInventario(){
 		game.say(self, "tengo " + self.monedasAcumuladas() + " monedas y " + cultivos.cantidadTotalDeCosechas() + " plantas para vender")
 	}
-
-
 
 }
 
